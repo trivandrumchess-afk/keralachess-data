@@ -1,0 +1,77 @@
+{
+  "title": "Top 10 Indian Grandmasters (FIDE standard rating)",
+  "updated": "2026-12-15",
+  "source": "https://ratings.fide.com/top_lists.phtml",
+  "players": [
+    {
+      "name": "Praggnanandhaa R",
+      "fideid": "25059530",
+      "rating": 2751,
+      "birth_year": "2005",
+      "rank": 1
+    },
+    {
+      "name": "Viswanathan Anand",
+      "fideid": "5000017",
+      "rating": 2739,
+      "birth_year": "1969",
+      "rank": 2
+    },
+    {
+      "name": "Erigaisi Arjun",
+      "fideid": "35009192",
+      "rating": 2724,
+      "birth_year": "2003",
+      "rank": 3
+    },
+    {
+      "name": "Nihal Sarin",
+      "fideid": "25092340",
+      "rating": 2711,
+      "birth_year": "2004",
+      "rank": 4
+    },
+    {
+      "name": "Gukesh D",
+      "fideid": "46616543",
+      "rating": 2710,
+      "birth_year": "2006",
+      "rank": 5
+    },
+    {
+      "name": "Santosh Gujrathi Vidit",
+      "fideid": "5029465",
+      "rating": 2693,
+      "birth_year": "1994",
+      "rank": 6
+    },
+    {
+      "name": "Pranesh M",
+      "fideid": "35028600",
+      "rating": 2680,
+      "birth_year": "2006",
+      "rank": 7
+    },
+    {
+      "name": "Chithambaram VR. Aravindh",
+      "fideid": "5072786",
+      "rating": 2677,
+      "birth_year": "1999",
+      "rank": 8
+    },
+    {
+      "name": "V Pranav",
+      "fideid": "25060783",
+      "rating": 2666,
+      "birth_year": "2006",
+      "rank": 9
+    },
+    {
+      "name": "Pentala Harikrishna",
+      "fideid": "5007003",
+      "rating": 2657,
+      "birth_year": "1986",
+      "rank": 10
+    }
+  ]
+}
