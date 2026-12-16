@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+ #!/usr/bin/env python3
 """Build two JSON files from FIDE's official monthly standard rating list:
 
   top-india-gms.json   Top 10 active Indian grandmasters
@@ -12,12 +12,17 @@ import io
 import json
 import os
 import sys
+import time
 import urllib.request
 import zipfile
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
-URL = "https://ratings.fide.com/download/standard_rating_list_xml.zip"
+# Tried in this order. Both contain the standard rating in the <rating> tag.
+URLS = [
+    "https://ratings.fide.com/download/standard_rating_list_xml.zip",
+    "https://ratings.fide.com/download/players_list_xml.zip",
+]
 COUNTRY = "IND"
 TITLE = "GM"
 TOP_N = 10
@@ -31,9 +36,29 @@ def fetch_zip():
     if local:
         with open(local, "rb") as f:
             return f.read()
-    req = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0 (KeralaChess top GMs updater)"})
-    with urllib.request.urlopen(req, timeout=600) as r:
-        return r.read()
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                      "(KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+        "Accept": "application/zip,application/octet-stream,*/*",
+        "Referer": "https://ratings.fide.com/download_lists.phtml",
+    }
+    last_error = None
+    for url in URLS:
+        for attempt in range(1, 4):
+            try:
+                print(f"Downloading {url} (attempt {attempt})", flush=True)
+                req = urllib.request.Request(url, headers=headers)
+                with urllib.request.urlopen(req, timeout=180) as r:
+                    data = r.read()
+                if data[:2] != b"PK":
+                    raise ValueError("Response is not a zip file (first bytes: %r)" % data[:20])
+                print(f"Downloaded {len(data) / 1e6:.1f} MB", flush=True)
+                return data
+            except Exception as e:  # noqa: BLE001
+                last_error = f"{url}: {type(e).__name__}: {e}"
+                print("Failed:", last_error, flush=True)
+                time.sleep(5 * attempt)
+    sys.exit("Could not download the FIDE rating list. Last error: " + str(last_error))
 
 
 def pretty_name(raw):
