@@ -1,0 +1,34 @@
+{
+  "title": "Top Kerala players (FIDE standard rating)",
+  "updated": "2026-12-16",
+  "source": "https://ratings.fide.com",
+  "players": [
+    {
+      "name": "Nihal Sarin",
+      "fideid": "",
+      "title": "GM",
+      "rating": null,
+      "city": "Thrissur",
+      "photo": "",
+      "rank": 1
+    },
+    {
+      "name": "S L Narayanan",
+      "fideid": "",
+      "title": "GM",
+      "rating": null,
+      "city": "Thiruvananthapuram",
+      "photo": "",
+      "rank": 2
+    },
+    {
+      "name": "G N Gopal",
+      "fideid": "",
+      "title": "GM",
+      "rating": null,
+      "city": "Kochi",
+      "photo": "",
+      "rank": 3
+    }
+  ]
+}
