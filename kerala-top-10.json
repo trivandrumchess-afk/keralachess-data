@@ -5,30 +5,93 @@
   "players": [
     {
       "name": "Nihal Sarin",
-      "fideid": "",
+      "fideid": "25092340",
       "title": "GM",
-      "rating": null,
+      "rating": 2711,
       "city": "Thrissur",
-      "photo": "",
+      "photo": "NihalSarin.jpg",
       "rank": 1
     },
     {
       "name": "S L Narayanan",
-      "fideid": "",
+      "fideid": "5058422",
       "title": "GM",
-      "rating": null,
+      "rating": 2575,
       "city": "Thiruvananthapuram",
-      "photo": "",
+      "photo": "SLNarayanan.jpg",
       "rank": 2
     },
     {
       "name": "G N Gopal",
-      "fideid": "",
+      "fideid": "5015693",
       "title": "GM",
-      "rating": null,
-      "city": "Kochi",
-      "photo": "",
+      "rating": 2543,
+      "city": "Ernakulam",
+      "photo": "Gopal.jpg",
       "rank": 3
+    },
+    {
+      "name": "Jubin Jimmy",
+      "fideid": "46686614",
+      "title": "IM",
+      "rating": 2474,
+      "city": "Kollam",
+      "photo": "",
+      "rank": 4
+    },
+    {
+      "name": "Jake Shanty",
+      "fideid": "33478066",
+      "title": "IM",
+      "rating": 2432,
+      "city": "Kottayam",
+      "photo": "",
+      "rank": 5
+    },
+    {
+      "name": "Goutham Krishna H",
+      "fideid": "25983504",
+      "title": "IM",
+      "rating": 2424,
+      "city": "Thiruvananthapuram",
+      "photo": "",
+      "rank": 6
+    },
+    {
+      "name": "Nithin Babu",
+      "fideid": "46615431",
+      "title": "IM",
+      "rating": 2418,
+      "city": "Kasaragod",
+      "photo": "",
+      "rank": 7
+    },
+    {
+      "name": "Kalyani Sirin",
+      "fideid": "33323500",
+      "title": "WIM",
+      "rating": 2362,
+      "city": "Thrissur",
+      "photo": "",
+      "rank": 8
+    },
+    {
+      "name": "Aadik Theophane Lenin",
+      "fideid": "33362041",
+      "title": "FM",
+      "rating": 2246,
+      "city": "Ernakulam",
+      "photo": "",
+      "rank": 9
+    },
+    {
+      "name": "Ratnakaran, K",
+      "fideid": "5005507",
+      "title": "IM",
+      "rating": 2167,
+      "city": "Kozhikode",
+      "photo": "",
+      "rank": 10
     }
   ]
 }
