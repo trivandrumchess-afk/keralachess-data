@@ -1,14 +1,14 @@
 {
   "players": [
-    {"name": "Nihal Sarin", "fideid": "", "title": "GM", "city": "Thrissur", "photo": "NihalSarin.jpg"},
-    {"name": "S L Narayanan", "fideid": "", "title": "GM", "city": "Thiruvananthapuram", "photo": "SLNarayanan.jpg"},
-    {"name": "G N Gopal", "fideid": "", "title": "GM", "city": "Ernakulam", "photo": "Gopal.jpg"}
-    {"name": "Jubin Jimmy", "fideid": "", "title": "IM", "city": "Kollam", "photo": ""}
-    {"name": "Jake Shanty", "fideid": "", "title": "IM", "city": "Kottayam", "photo": ""}
-    {"name": "Goutham Krishna H", "fideid": "", "title": "IM", "city": "Thiruvananthapuram", "photo": ""}
-    {"name": "Nithin Babu", "fideid": "", "title": "IM", "city": "Kasaragod", "photo": ""}
+    {"name": "Nihal Sarin", "fideid": "25092340", "title": "GM", "city": "Thrissur", "photo": "NihalSarin.jpg"},
+    {"name": "S L Narayanan", "fideid": "5058422", "title": "GM", "city": "Thiruvananthapuram", "photo": "SLNarayanan.jpg"},
+    {"name": "G N Gopal", "fideid": "5015693", "title": "GM", "city": "Ernakulam", "photo": "Gopal.jpg"}
+    {"name": "Jubin Jimmy", "fideid": "46686614", "title": "IM", "city": "Kollam", "photo": ""}
+    {"name": "Jake Shanty", "fideid": "33478066", "title": "IM", "city": "Kottayam", "photo": ""}
+    {"name": "Goutham Krishna H", "fideid": "25983504", "title": "IM", "city": "Thiruvananthapuram", "photo": ""}
+    {"name": "Nithin Babu", "fideid": "46615431", "title": "IM", "city": "Kasaragod", "photo": ""}
      {"name": "Aadik Theophane Lenin", "fideid": "", "title": "IM", "city": "Ernakulam", "photo": ""}
-    {"name": "Kalyani Sirin", "fideid": "", "title": "WIM", "city": "Thrissur", "photo": ""}
-    {"name": "Ratnakaran, K", "fideid": "", "title": "IM", "city": "Kozhikode", "photo": ""}
+    {"name": "Kalyani Sirin", "fideid": "33323500", "title": "WIM", "city": "Thrissur", "photo": ""}
+    {"name": "Ratnakaran, K", "fideid": "5005507", "title": "IM", "city": "Kozhikode", "photo": ""}
   ]
 }
