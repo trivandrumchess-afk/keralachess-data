@@ -36,7 +36,7 @@
       "title": "IM",
       "rating": 2474,
       "city": "Kollam",
-      "photo": "",
+      "photo": "jubin.jpeg",
       "rank": 4
     },
     {
@@ -45,7 +45,7 @@
       "title": "IM",
       "rating": 2432,
       "city": "Kottayam",
-      "photo": "",
+      "photo": "jake.jpeg",
       "rank": 5
     },
     {
@@ -63,7 +63,7 @@
       "title": "IM",
       "rating": 2418,
       "city": "Kasaragod",
-      "photo": "",
+      "photo": "nitin.jpeg",
       "rank": 7
     },
     {
@@ -72,7 +72,7 @@
       "title": "WIM",
       "rating": 2362,
       "city": "Thrissur",
-      "photo": "",
+      "photo": "kalyani.jpeg",
       "rank": 8
     },
     {
@@ -81,7 +81,7 @@
       "title": "FM",
       "rating": 2246,
       "city": "Ernakulam",
-      "photo": "",
+      "photo": "Aadik.jpeg",
       "rank": 9
     },
     {
@@ -90,7 +90,7 @@
       "title": "IM",
       "rating": 2167,
       "city": "Kozhikode",
-      "photo": "",
+      "photo": "ratnakaran.jpeg",
       "rank": 10
     }
   ]
