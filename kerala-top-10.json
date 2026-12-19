@@ -1,6 +1,6 @@
 {
   "title": "Top Kerala players (FIDE standard rating)",
-  "updated": "2026-12-16",
+  "updated": "2026-12-19",
   "source": "https://ratings.fide.com",
   "players": [
     {
@@ -36,7 +36,7 @@
       "title": "IM",
       "rating": 2474,
       "city": "Kollam",
-      "photo": "jubin.jpeg",
+      "photo": "",
       "rank": 4
     },
     {
@@ -45,7 +45,7 @@
       "title": "IM",
       "rating": 2432,
       "city": "Kottayam",
-      "photo": "jake.jpeg",
+      "photo": "",
       "rank": 5
     },
     {
@@ -63,7 +63,7 @@
       "title": "IM",
       "rating": 2418,
       "city": "Kasaragod",
-      "photo": "nitin.jpeg",
+      "photo": "",
       "rank": 7
     },
     {
@@ -72,17 +72,8 @@
       "title": "WIM",
       "rating": 2362,
       "city": "Thrissur",
-      "photo": "kalyani.jpeg",
-      "rank": 8
-    },
-    {
-      "name": "Divi Bijesh",
-      "fideid": "33479011",
-      "title": "WFM",
-      "rating": 2352,
-      "city": "Thiruvananthapuram",
       "photo": "",
-      "rank": 9
+      "rank": 8
     },
     {
       "name": "Aadik Theophane Lenin",
@@ -90,8 +81,8 @@
       "title": "FM",
       "rating": 2246,
       "city": "Ernakulam",
-      "photo": "Aadik.jpeg",
-      "rank": 10
+      "photo": "",
+      "rank": 9
     },
     {
       "name": "Ratnakaran, K",
@@ -99,8 +90,8 @@
       "title": "IM",
       "rating": 2167,
       "city": "Kozhikode",
-      "photo": "ratnakaran.jpeg",
-      "rank": 11
+      "photo": "",
+      "rank": 10
     }
   ]
 }
