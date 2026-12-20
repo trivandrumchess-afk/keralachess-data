@@ -1,0 +1,18 @@
+{
+  "players": [
+    {"name": "Nihal Sarin", "fideid": "25092340", "title": "GM", "city": "Thrissur", "photo": "NihalSarin.jpg"},
+    {"name": "S L Narayanan", "fideid": "5058422", "title": "GM", "city": "Thiruvananthapuram", "photo": "SLNarayanan.jpg"},
+    {"name": "G N Gopal", "fideid": "5015693", "title": "GM", "city": "Ernakulam", "photo": "Gopal.jpg"},
+    {"name": "Jubin Jimmy", "fideid": "46686614", "title": "IM", "city": "Kollam", "photo": "jubin.jpeg"},
+    {"name": "Jake Shanty", "fideid": "33478066", "title": "IM", "city": "Kottayam", "photo": "jake.jpeg"},
+    {"name": "Goutham Krishna H", "fideid": "25983504", "title": "IM", "city": "Thiruvananthapuram", "photo": "Goutham.jpeg"},
+    {"name": "Nithin Babu", "fideid": "46615431", "title": "IM", "city": "Kasaragod", "photo": "nitin.jpeg"},
+    {"name": "John Veny Akkarakaran", "fideid": "46665773", "title": "FM", "city": "Kozhikode", "photo": "john.jpg"},
+    {"name": "Kalyani Sirin", "fideid": "33323500", "title": "WIM", "city": "Thrissur", "photo": "kalyani.jpeg"},
+    {"name": "Divi Bijesh", "fideid": "33479011", "title": "WFM", "city": "Thiruvananthapuram", "photo": "Divi.jpeg"},
+    {"name": "Arpith S Bijoy", "fideid": "25677217", "title": "FM", "city": "Kannur", "photo": ""},
+    {"name": "Aadik Theophane Lenin", "fideid": "", "title": "FM", "city": "Ernakulam", "photo": "Aadik.jpeg"},
+    {"name": "Ratnakaran, K", "fideid": "5005507", "title": "IM", "city": "Kozhikode", "photo": "ratnakaran.jpeg"}
+  ]
+}
+ 
