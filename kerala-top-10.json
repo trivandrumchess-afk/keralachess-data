@@ -72,7 +72,7 @@
       "title": "FM",
       "rating": 2382,
       "city": "Kozhikode",
-      "photo": "john.jpeg",
+      "photo": "john.jpg",
       "rank": 8
     },
     {
@@ -94,22 +94,23 @@
       "rank": 10
     },
     {
+      "name": "Aadik Theophane Lenin",
+      "fideid": "33362041",
+      "title": "FM",
+      "rating": 2246,
+      "city": "Ernakulam",
+      "photo": "Aadik.jpeg",
+      "rank": 11
+    }
+    {
       "name": "Ratnakaran, K",
       "fideid": "5005507",
       "title": "IM",
       "rating": 2167,
       "city": "Kozhikode",
       "photo": "ratnakaran.jpeg",
-      "rank": 11
-    },
-    {
-      "name": "Aadik Theophane Lenin",
-      "fideid": "",
-      "title": "IM",
-      "rating": null,
-      "city": "Ernakulam",
-      "photo": "Aadik.jpeg",
       "rank": 12
-    }
+    },
+    
   ]
 }
