@@ -5,9 +5,13 @@
   kerala-top-10.json   Your hand-picked Kerala players (from kerala-players.json),
                        with live FIDE title and rating, sorted by rating
 
-Runs daily from GitHub Actions. FIDE publishes new ratings once a month,
-so the files only change when a new list comes out.
+How to run (on your own computer, once a month after FIDE publishes new ratings):
+  1. Download the standard rating list XML zip from https://ratings.fide.com/download_lists.phtml
+  2. python update_top_gms.py path\\to\\standard_rating_list_xml.zip
+  3. Upload top-india-gms.json and kerala-top-10.json to your GitHub repository.
+Without the zip argument the script tries to download the list itself.
 """
+import glob
 import io
 import json
 import os
@@ -26,13 +30,14 @@ URLS = [
 COUNTRY = "IND"
 TITLE = "GM"
 TOP_N = 10
+KERALA_MAX = 20  # most players kept in kerala-top-10.json
 OUT = "top-india-gms.json"
 ROSTER = "kerala-players.json"
 KERALA_OUT = "kerala-top-10.json"
 
 
 def fetch_zip():
-    local = os.environ.get("FIDE_ZIP_PATH")  # for offline testing
+    local = os.environ.get("FIDE_ZIP_PATH") or (sys.argv[1] if len(sys.argv) > 1 else None)
     if local:
         with open(local, "rb") as f:
             return f.read()
@@ -48,7 +53,7 @@ def fetch_zip():
             try:
                 print(f"Downloading {url} (attempt {attempt})", flush=True)
                 req = urllib.request.Request(url, headers=headers)
-                with urllib.request.urlopen(req, timeout=180) as r:
+                with urllib.request.urlopen(req, timeout=60) as r:
                     data = r.read()
                 if data[:2] != b"PK":
                     raise ValueError("Response is not a zip file (first bytes: %r)" % data[:20])
@@ -69,11 +74,32 @@ def pretty_name(raw):
     return raw or ""
 
 
+ROSTER_URL = "https://raw.githubusercontent.com/trivandrumchess-afk/keralachess-data/main/kerala-players.json"
+
+
 def load_roster():
+    """Use kerala-players.json from this folder (a name like 'kerala-players .json' or
+    'kerala-players (1).json' also works); otherwise fetch it from GitHub."""
+    path = ROSTER if os.path.exists(ROSTER) else None
+    if not path:
+        matches = sorted(glob.glob("kerala-players*.json"), key=os.path.getmtime, reverse=True)
+        path = matches[0] if matches else None
+    if path:
+        try:
+            with open(path, encoding="utf-8") as f:
+                players = json.load(f).get("players", [])
+            print(f"Using roster file: {path} ({len(players)} players)")
+            return players
+        except ValueError as e:
+            sys.exit(f"{path} is not valid JSON: {e}. Check for a missing comma or quote.")
     try:
-        with open(ROSTER, encoding="utf-8") as f:
-            return json.load(f).get("players", [])
-    except (FileNotFoundError, ValueError):
+        with urllib.request.urlopen(ROSTER_URL, timeout=30) as r:
+            players = json.loads(r.read().decode("utf-8")).get("players", [])
+            print(f"Using kerala-players.json from GitHub ({len(players)} players)")
+            return players
+    except Exception as e:  # noqa: BLE001
+        print("WARNING: no kerala-players.json found in this folder or on GitHub:", e)
+        print("WARNING: kerala-top-10.json will NOT be updated.")
         return []
 
 
@@ -150,7 +176,7 @@ def main():
             "_order": order,
         })
     kerala.sort(key=lambda p: (p["rating"] is None, -(p["rating"] or 0), p["_order"]))
-    kerala = kerala[:TOP_N]
+    kerala = kerala[:KERALA_MAX]
     for i, p in enumerate(kerala, 1):
         p["rank"] = i
         del p["_order"]
