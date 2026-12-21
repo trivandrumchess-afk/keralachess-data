@@ -1,6 +1,6 @@
 {
   "title": "Top Kerala players (FIDE standard rating)",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "source": "https://ratings.fide.com",
   "players": [
     {
@@ -103,22 +103,22 @@
       "rank": 11
     },
     {
-      "name": "Aadik Theophane Lenin",
-      "fideid": "33362041",
-      "title": "FM",
-      "rating": 2246,
-      "city": "Ernakulam",
-      "photo": "Aadik.jpeg",
-      "rank": 12
-    },
-    {
-     "name": "Ratnakaran, K",
+      "name": "Ratnakaran, K",
       "fideid": "5005507",
       "title": "IM",
       "rating": 2167,
       "city": "Kozhikode",
       "photo": "ratnakaran.jpeg",
-      "rank": 13 
+      "rank": 12
+    },
+    {
+      "name": "Aadik Theophane Lenin",
+      "fideid": "",
+      "title": "FM",
+      "rating": null,
+      "city": "Ernakulam",
+      "photo": "Aadik.jpeg",
+      "rank": 13
     }
   ]
 }
