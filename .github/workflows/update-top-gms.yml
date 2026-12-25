@@ -11,6 +11,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,5 +26,6 @@ jobs:
           git add -A
           if ! git diff --cached --quiet; then
             git commit -m "Update top Indian GMs"
+            git pull --rebase --autostash
             git push
           fi
