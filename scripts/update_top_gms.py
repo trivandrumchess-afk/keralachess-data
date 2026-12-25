@@ -1,15 +1,17 @@
- #!/usr/bin/env python3
+#!/usr/bin/env python3
 """Build two JSON files from FIDE's official monthly standard rating list:
 
   top-india-gms.json   Top 10 active Indian grandmasters
   kerala-top-10.json   Your hand-picked Kerala players (from kerala-players.json),
                        with live FIDE title and rating, sorted by rating
 
-How to run (on your own computer, once a month after FIDE publishes new ratings):
-  1. Download the standard rating list XML zip from https://ratings.fide.com/download_lists.phtml
-  2. python update_top_gms.py path\\to\\standard_rating_list_xml.zip
-  3. Upload top-india-gms.json and kerala-top-10.json to your GitHub repository.
+Run locally with the zip:  python update_top_gms.py path\\to\\standard_rating_list_xml.zip
 Without the zip argument the script tries to download the list itself.
+
+If FIDE cannot be reached (e.g. it blocks GitHub's servers), the script does NOT fail:
+  - top-india-gms.json is left as it is (last good data)
+  - kerala-top-10.json is refreshed player by player from Lichess's FIDE endpoint;
+    any player that cannot be fetched keeps the rating from the previous file.
 """
 import glob
 import io
@@ -22,7 +24,6 @@ import zipfile
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
-# Tried in this order. Both contain the standard rating in the <rating> tag.
 URLS = [
     "https://ratings.fide.com/download/standard_rating_list_xml.zip",
     "https://ratings.fide.com/download/players_list_xml.zip",
@@ -30,13 +31,17 @@ URLS = [
 COUNTRY = "IND"
 TITLE = "GM"
 TOP_N = 10
-KERALA_MAX = 20  # most players kept in kerala-top-10.json
+KERALA_MAX = 20
 OUT = "top-india-gms.json"
 ROSTER = "kerala-players.json"
 KERALA_OUT = "kerala-top-10.json"
+DOWNLOAD_TIMEOUT = 25   # seconds per attempt
+ATTEMPTS = 2            # per URL
+LICHESS_FIDE = "https://lichess.org/api/fide/player/"
 
 
 def fetch_zip():
+    """Return the zip bytes, or None if FIDE is unreachable."""
     local = os.environ.get("FIDE_ZIP_PATH") or (sys.argv[1] if len(sys.argv) > 1 else None)
     if local:
         with open(local, "rb") as f:
@@ -49,11 +54,11 @@ def fetch_zip():
     }
     last_error = None
     for url in URLS:
-        for attempt in range(1, 4):
+        for attempt in range(1, ATTEMPTS + 1):
             try:
                 print(f"Downloading {url} (attempt {attempt})", flush=True)
                 req = urllib.request.Request(url, headers=headers)
-                with urllib.request.urlopen(req, timeout=60) as r:
+                with urllib.request.urlopen(req, timeout=DOWNLOAD_TIMEOUT) as r:
                     data = r.read()
                 if data[:2] != b"PK":
                     raise ValueError("Response is not a zip file (first bytes: %r)" % data[:20])
@@ -62,12 +67,12 @@ def fetch_zip():
             except Exception as e:  # noqa: BLE001
                 last_error = f"{url}: {type(e).__name__}: {e}"
                 print("Failed:", last_error, flush=True)
-                time.sleep(5 * attempt)
-    sys.exit("Could not download the FIDE rating list. Last error: " + str(last_error))
+                time.sleep(3)
+    print("::warning::Could not download the FIDE rating list. Last error: " + str(last_error), flush=True)
+    return None
 
 
 def pretty_name(raw):
-    # FIDE stores "Surname, Given names"
     if raw and ", " in raw:
         last, first = raw.split(", ", 1)
         return (first + " " + last).strip()
@@ -78,8 +83,6 @@ ROSTER_URL = "https://raw.githubusercontent.com/trivandrumchess-afk/keralachess-
 
 
 def load_roster():
-    """Use kerala-players.json from this folder (a name like 'kerala-players .json' or
-    'kerala-players (1).json' also works); otherwise fetch it from GitHub."""
     path = ROSTER if os.path.exists(ROSTER) else None
     if not path:
         matches = sorted(glob.glob("kerala-players*.json"), key=os.path.getmtime, reverse=True)
@@ -103,6 +106,34 @@ def load_roster():
         return []
 
 
+def load_previous():
+    """fideid -> {'title', 'rating'} from the existing kerala-top-10.json (last good data)."""
+    try:
+        with open(KERALA_OUT, encoding="utf-8") as f:
+            old = json.load(f).get("players", [])
+    except (FileNotFoundError, ValueError):
+        return {}
+    return {str(p.get("fideid", "")).strip(): {"title": p.get("title") or "",
+                                                "rating": str(p.get("rating") or "")}
+            for p in old if str(p.get("fideid", "")).strip()}
+
+
+def lichess_info(fid):
+    """Title and standard rating for one FIDE id from Lichess, or None on any problem."""
+    try:
+        req = urllib.request.Request(LICHESS_FIDE + fid,
+                                     headers={"User-Agent": "keralachess-data-updater"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            d = json.loads(r.read().decode("utf-8"))
+        rating = d.get("standard")
+        if not rating:
+            return None
+        return {"title": (d.get("title") or "").strip(), "rating": str(rating)}
+    except Exception as e:  # noqa: BLE001
+        print(f"Lichess lookup failed for {fid}: {type(e).__name__}: {e}", flush=True)
+        return None
+
+
 def write_if_changed(path, players, title, source):
     try:
         with open(path, encoding="utf-8") as f:
@@ -123,48 +154,12 @@ def write_if_changed(path, players, title, source):
     print("Wrote", path)
 
 
-def main():
-    roster = load_roster()
-    wanted = {str(r.get("fideid", "")).strip(): r for r in roster if str(r.get("fideid", "")).strip()}
-    found = {}
-    zf = zipfile.ZipFile(io.BytesIO(fetch_zip()))
-    xml_name = next(n for n in zf.namelist() if n.lower().endswith(".xml"))
-    players = []
-    with zf.open(xml_name) as f:
-        for _, el in ET.iterparse(f, events=("end",)):
-            if el.tag != "player":
-                continue
-            fid = (el.findtext("fideid") or "").strip()
-            if fid in wanted:
-                found[fid] = {"title": (el.findtext("title") or "").strip(),
-                              "rating": (el.findtext("rating") or "").strip()}
-            if el.findtext("country") == COUNTRY and el.findtext("title") == TITLE:
-                flag = (el.findtext("flag") or "").lower()
-                rating = (el.findtext("rating") or "").strip()
-                if "i" not in flag and rating.isdigit():  # skip inactive players
-                    players.append({
-                        "name": pretty_name(el.findtext("name")),
-                        "fideid": (el.findtext("fideid") or "").strip(),
-                        "rating": int(rating),
-                        "birth_year": (el.findtext("birthday") or "").strip(),
-                    })
-            el.clear()
-
-    if len(players) < TOP_N:
-        sys.exit(f"Only found {len(players)} active {TITLE} players for {COUNTRY}; not overwriting {OUT}")
-
-    players.sort(key=lambda p: (-p["rating"], p["name"]))
-    top = players[:TOP_N]
-    for i, p in enumerate(top, 1):
-        p["rank"] = i
-
-    write_if_changed(OUT, top, "Top 10 Indian Grandmasters (FIDE standard rating)",
-                     "https://ratings.fide.com/top_lists.phtml")
-
+def build_kerala(roster, found):
+    previous = load_previous()
     kerala = []
     for order, r in enumerate(roster):
         fid = str(r.get("fideid", "")).strip()
-        info = found.get(fid, {})
+        info = found.get(fid) or previous.get(fid) or {}
         rating = int(info["rating"]) if info.get("rating", "").isdigit() and int(info["rating"]) > 0 else None
         kerala.append({
             "name": r.get("name", ""),
@@ -183,6 +178,60 @@ def main():
     if kerala:
         write_if_changed(KERALA_OUT, kerala, "Top Kerala players (FIDE standard rating)",
                          "https://ratings.fide.com")
+    for p in kerala:
+        if not p["fideid"]:
+            print(f"::warning::{p['name']} has no fideid in {ROSTER}, so no live rating.")
+
+
+def main():
+    roster = load_roster()
+    wanted = {str(r.get("fideid", "")).strip(): r for r in roster if str(r.get("fideid", "")).strip()}
+    found = {}
+
+    data = fetch_zip()
+    if data is None:
+        print("FIDE unreachable: keeping top-india-gms.json, refreshing Kerala list from Lichess.")
+        for fid in wanted:
+            info = lichess_info(fid)
+            if info:
+                found[fid] = info
+        print(f"Lichess gave data for {len(found)} of {len(wanted)} players.")
+        build_kerala(roster, found)
+        return
+
+    zf = zipfile.ZipFile(io.BytesIO(data))
+    xml_name = next(n for n in zf.namelist() if n.lower().endswith(".xml"))
+    players = []
+    with zf.open(xml_name) as f:
+        for _, el in ET.iterparse(f, events=("end",)):
+            if el.tag != "player":
+                continue
+            fid = (el.findtext("fideid") or "").strip()
+            if fid in wanted:
+                found[fid] = {"title": (el.findtext("title") or "").strip(),
+                              "rating": (el.findtext("rating") or "").strip()}
+            if el.findtext("country") == COUNTRY and el.findtext("title") == TITLE:
+                flag = (el.findtext("flag") or "").lower()
+                rating = (el.findtext("rating") or "").strip()
+                if "i" not in flag and rating.isdigit():
+                    players.append({
+                        "name": pretty_name(el.findtext("name")),
+                        "fideid": (el.findtext("fideid") or "").strip(),
+                        "rating": int(rating),
+                        "birth_year": (el.findtext("birthday") or "").strip(),
+                    })
+            el.clear()
+
+    if len(players) < TOP_N:
+        sys.exit(f"Only found {len(players)} active {TITLE} players for {COUNTRY}; not overwriting {OUT}")
+
+    players.sort(key=lambda p: (-p["rating"], p["name"]))
+    top = players[:TOP_N]
+    for i, p in enumerate(top, 1):
+        p["rank"] = i
+    write_if_changed(OUT, top, "Top 10 Indian Grandmasters (FIDE standard rating)",
+                     "https://ratings.fide.com/top_lists.phtml")
+    build_kerala(roster, found)
 
 
 if __name__ == "__main__":
