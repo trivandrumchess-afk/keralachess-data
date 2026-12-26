@@ -1,6 +1,8 @@
 {
   "tournaments": [
     {"name": "55th National Junior Championship 2026", "place": "Kolkata", "dates": "11 to 19 DEC 2026", "link": "https://chess-results.com/tnr1562709.aspx?lan=1&fed=IND", "until": "2026-12-20"},
+    {"name": "FIDE World Rapid Championship 2026", "place": "Istanbul, Turkiye", "dates": "26 to 28 Dec 2026", "link": "https://s2.chess-results.com/tnr1562607.aspx?lan=1&SNode=S0", "until": "2026-12-28"},
+    {"name": "FIDE Women's World Rapid Championships 2026", "place": "Istanbul, Turkiye", "dates": "26 to 28 Dec 2026", "link": "https://s3.chess-results.com/tnr1562611.aspx?lan=1&SNode=S0", "until": "2026-12-28"},
     {"name": "Tata Steel Chess India 2027", "place": "Kolkata", "dates": "7 to 10 Jan 2027", "link": "https://thebridge.in/chess/tata-steel-india-kolkata-january-7-10-2027-58500", "until": "2027-01-10"},
     {"name": "Chess for Everyone 4.0", "place": "Thiruvananthapuram", "dates": "23 to 26 Jan 2027", "link": "https://chessbase.in/news/zero-fees-zero-prizes-the-movement-changing-kerala-chess", "until": "2027-01-26"}
   ]
